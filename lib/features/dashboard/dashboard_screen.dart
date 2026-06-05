@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
-import '../../core/constants/app_colors.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'widgets/expense_pie_chart.dart';
+
+import '../../core/constants/app_colors.dart';
 import 'provider/dashboard_provider.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
-@override
-Widget build(BuildContext context, WidgetRef ref) {
-  final data = ref.watch(dashboardProvider);
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final data = ref.watch(dashboardProvider);
 
-  return Scaffold(
-    backgroundColor: AppColors.background,
-    body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-
-              // GREETING
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Greeting
               const Text(
                 "Good Morning, Anshika ☀️",
                 style: TextStyle(
@@ -41,14 +41,18 @@ Widget build(BuildContext context, WidgetRef ref) {
 
               const SizedBox(height: 20),
 
-ElevatedButton(
-  onPressed: () {
-    ref.read(dashboardProvider.notifier).updateExpense(500);
-  },
-  child: const Text("Add ₹500 Expense"),
-),
+              ElevatedButton(
+                onPressed: () {
+                  ref
+                      .read(dashboardProvider.notifier)
+                      .updateExpense(500);
+                },
+                child: const Text("Add ₹500 Expense"),
+              ),
 
-              // TOTAL SPENDING CARD
+              const SizedBox(height: 20),
+
+              // Total Spending Card
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -59,15 +63,17 @@ ElevatedButton(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    const Text(
                       "Total Spending",
-                      style: TextStyle(color: Colors.white70),
+                      style: TextStyle(
+                        color: Colors.white70,
+                      ),
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Text(
                       "₹${data.totalSpent.toStringAsFixed(0)}",
-                      style: TextStyle(
-                        fontSize: 28,
+                      style: const TextStyle(
+                        fontSize: 30,
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
@@ -78,7 +84,6 @@ ElevatedButton(
 
               const SizedBox(height: 15),
 
-              // FINANCIAL HEALTH SCORE
               _infoCard(
                 title: "Financial Health",
                 value: "${data.healthScore} / 100",
@@ -87,7 +92,6 @@ ElevatedButton(
 
               const SizedBox(height: 10),
 
-              // AI INSIGHT
               _infoCard(
                 title: "AI Insight",
                 value: "Food +22%",
@@ -96,18 +100,17 @@ ElevatedButton(
 
               const SizedBox(height: 10),
 
-              // SAVINGS PREDICTOR
               _infoCard(
                 title: "Savings Predictor",
                 value: "₹${data.savings.toStringAsFixed(0)}",
                 subtitle: "Expected savings this month",
               ),
-
+              const SizedBox(height: 20),
+              const ExpensePieChart(),
               const SizedBox(height: 20),
 
-              // QUICK ACTIONS
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _action(Icons.camera_alt, "Scan"),
                   _action(Icons.mic, "Voice"),
@@ -122,7 +125,7 @@ ElevatedButton(
     );
   }
 
-  Widget _infoCard({
+  static Widget _infoCard({
     required String title,
     required String value,
     required String subtitle,
@@ -139,7 +142,9 @@ ElevatedButton(
         children: [
           Text(
             title,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 6),
           Text(
@@ -153,20 +158,25 @@ ElevatedButton(
           const SizedBox(height: 4),
           Text(
             subtitle,
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _action(IconData icon, String label) {
+  static Widget _action(IconData icon, String label) {
     return Column(
       children: [
         CircleAvatar(
           radius: 22,
           backgroundColor: Colors.white,
-          child: Icon(icon, color: AppColors.primary),
+          child: Icon(
+            icon,
+            color: AppColors.primary,
+          ),
         ),
         const SizedBox(height: 5),
         Text(label),
